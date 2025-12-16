@@ -7,8 +7,8 @@ import (
 )
 
 type Todo struct {
-	ID        primitive.ObjectID
-	Title     string
-	Completed bool
-	CreatedAt time.Time
+	ID        primitive.ObjectID `bson:"_id" json:"_id"`
+	Title     string             `bson:"title" json:"title"`
+	Completed bool               `bson:"completed" json:"completed"`
+	CreatedAt time.Time          `bson:"createdAt" json:"createdAt"`
 }

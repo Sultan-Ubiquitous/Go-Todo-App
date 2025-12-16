@@ -1,4 +1,4 @@
-package handlers
+package app_handlers
 
 import (
 	"context"
@@ -12,9 +12,14 @@ import (
 	"github.com/gorilla/mux"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
+	"go.mongodb.org/mongo-driver/mongo"
 )
 
-var collections = config.DB.Collection("todos")
+var collections *mongo.Collection
+
+func InitTodoCollection() {
+	collections = config.DB.Collection("todos")
+}
 
 func CreateTodo(w http.ResponseWriter, r *http.Request) {
 
